@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BrokerGuard — Verify Before You Trust</title>
+  <meta name="description" content="BrokerGuard verifies real estate brokers and agents before your transactions happen. Consent-first identity verification platform." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .gradient-hero {
+      background: linear-gradient(135deg, #f0fdf4 0%, #f8fafc 50%, #ecfdf5 100%);
+    }
+    .card-hover {
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+    }
+    .badge-verified {
+      background: linear-gradient(135deg, #10b981, #059669);
+    }
+    @keyframes pulse-soft {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+    .pulse-soft { animation: pulse-soft 2.5s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-white text-slate-800 antialiased font-sans">
+
+  <!-- NAV -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur border-b border-slate-100 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2 font-bold text-xl text-slate-800">
+          <span class="text-2xl">🛡️</span>
+          <span>BrokerGuard</span>
+        </a>
+
+        <!-- Desktop Nav -->
+        <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+          <a href="#how-it-works" class="hover:text-emerald-600 transition-colors">How it Works</a>
+          <a href="#pricing" class="hover:text-emerald-600 transition-colors">Pricing</a>
+          <a href="#for-brokers" class="hover:text-emerald-600 transition-colors">For Brokers</a>
+          <a href="#" class="hover:text-emerald-600 transition-colors">Sign In</a>
+        </div>
+
+        <!-- CTA + Mobile toggle -->
+        <div class="flex items-center gap-3">
+          <a href="#waitlist" class="hidden md:inline-flex items-center px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-semibold rounded-lg transition-colors shadow-sm">
+            Start Free
+          </a>
+          <button id="menu-toggle" class="md:hidden p-2 text-slate-600 hover:text-emerald-600 transition-colors" aria-label="Toggle menu">
+            <svg id="menu-icon-open" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <svg id="menu-icon-close" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-slate-100">
+        <div class="flex flex-col gap-3 text-sm font-medium text-slate-600">
+          <a href="#how-it-works" class="py-2 hover:text-emerald-600 transition-colors">How it Works</a>
+          <a href="#pricing" class="py-2 hover:text-emerald-600 transition-colors">Pricing</a>
+          <a href="#for-brokers" class="py-2 hover:text-emerald-600 transition-colors">For Brokers</a>
+          <a href="#" class="py-2 hover:text-emerald-600 transition-colors">Sign In</a>
+          <a href="#waitlist" class="inline-flex justify-center items-center px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold rounded-lg transition-colors">
+            Start Free
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="gradient-hero pt-28 pb-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <!-- Left: Copy -->
+        <div>
+          <!-- Badge -->
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm font-medium rounded-full mb-6">
+            <span>🔒</span>
+            <span>Consent-First Verification</span>
+          </div>
+
+          <h1 class="text-5xl sm:text-6xl font-extrabold text-slate-900 leading-tight mb-6">
+            Verify before<br />
+            <span class="text-emerald-500">you trust.</span>
+          </h1>
+
+          <p class="text-xl text-slate-600 leading-relaxed mb-8 max-w-lg">
+            Know who you're dealing with. BrokerGuard verifies real estate brokers and agents so your transactions are protected — before you sign anything.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-col sm:flex-row gap-3 mb-8">
+            <a href="#waitlist" class="inline-flex items-center justify-center px-8 py-4 bg-emerald-500 hover:bg-emerald-600 text-white text-lg font-bold rounded-xl transition-colors shadow-lg shadow-emerald-100">
+              Get Early Access
+            </a>
+            <a href="#how-it-works" class="inline-flex items-center justify-center px-8 py-4 text-slate-700 font-semibold rounded-xl border border-slate-200 hover:border-emerald-300 hover:text-emerald-600 transition-colors bg-white">
+              See how it works ↓
+            </a>
+          </div>
+
+          <!-- Trust indicators -->
+          <div class="flex flex-wrap gap-4 text-sm text-slate-500 font-medium">
+            <span class="flex items-center gap-1.5">
+              <span class="text-emerald-500">✓</span> Consent-based
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span class="text-emerald-500">✓</span> GDPR compliant
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span class="text-emerald-500">✓</span> Real-time results
+            </span>
+          </div>
+        </div>
+
+        <!-- Right: Hero visual — broker profile card mockup -->
+        <div class="flex justify-center lg:justify-end">
+          <div class="relative w-full max-w-sm">
+            <!-- Soft glow behind card -->
+            <div class="absolute inset-0 bg-emerald-200 rounded-3xl blur-2xl opacity-30 scale-105"></div>
+
+            <!-- Main broker card -->
+            <div class="relative bg-white rounded-2xl shadow-2xl p-6 border border-slate-100">
+              <!-- Card header -->
+              <div class="flex items-center justify-between mb-5">
+                <div class="flex items-center gap-3">
+                  <!-- Avatar placeholder -->
+                  <div class="w-12 h-12 rounded-full bg-gradient-to-br from-slate-200 to-slate-300 flex items-center justify-center text-slate-500 font-bold text-lg">
+                    MR
+                  </div>
+                  <div>
+                    <div class="font-bold text-slate-800">Maria Reyes</div>
+                    <div class="text-sm text-slate-500">Real Estate Agent · Miami, FL</div>
+                  </div>
+                </div>
+                <!-- Verified badge -->
+                <div class="badge-verified pulse-soft flex items-center gap-1 px-2.5 py-1 rounded-full text-white text-xs font-bold shadow-md">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                  </svg>
+                  Verified
+                </div>
+              </div>
+
+              <!-- Verification rows -->
+              <div class="space-y-3">
+                <div class="flex items-center justify-between p-3 bg-emerald-50 rounded-xl border border-emerald-100">
+                  <div class="flex items-center gap-2 text-sm font-medium text-slate-700">
+                    <span class="text-emerald-500">🪪</span> License Status
+                  </div>
+                  <span class="text-xs font-bold text-emerald-600 bg-emerald-100 px-2 py-0.5 rounded-full">Active</span>
+                </div>
+                <div class="flex items-center justify-between p-3 bg-emerald-50 rounded-xl border border-emerald-100">
+                  <div class="flex items-center gap-2 text-sm font-medium text-slate-700">
+                    <span class="text-emerald-500">🔍</span> Identity Match
+                  </div>
+                  <span class="text-xs font-bold text-emerald-600 bg-emerald-100 px-2 py-0.5 rounded-full">Confirmed</span>
+                </div>
+                <div class="flex items-center justify-between p-3 bg-slate-50 rounded-xl border border-slate-100">
+                  <div class="flex items-center gap-2 text-sm font-medium text-slate-700">
+                    <span class="text-amber-500">⚠️</span> Risk Flags
+                  </div>
+                  <span class="text-xs font-bold text-slate-500 bg-slate-200 px-2 py-0.5 rounded-full">None found</span>
+                </div>
+                <div class="flex items-center justify-between p-3 bg-emerald-50 rounded-xl border border-emerald-100">
+                  <div class="flex items-center gap-2 text-sm font-medium text-slate-700">
+                    <span class="text-emerald-500">📋</span> Consent Given
+                  </div>
+                  <span class="text-xs font-bold text-emerald-600 bg-emerald-100 px-2 py-0.5 rounded-full">Yes · May 23</span>
+                </div>
+              </div>
+
+              <!-- Footer -->
+              <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between">
+                <div class="text-xs text-slate-400">Verified · brokerguard.io</div>
+                <div class="flex items-center gap-1 text-xs font-medium text-emerald-600">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
+                  </svg>
+                  Tamper-proof
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating sub-card -->
+            <div class="absolute -bottom-4 -right-4 bg-white rounded-xl shadow-lg p-3 border border-slate-100 flex items-center gap-2 text-sm font-medium text-slate-700">
+              <span class="text-2xl">⚡</span>
+              <div>
+                <div class="text-xs text-slate-400">Verified in</div>
+                <div class="font-bold text-emerald-600">42 seconds</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="bg-slate-900 py-14 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      <div>
+        <div class="text-4xl font-extrabold text-emerald-400 mb-1">500+</div>
+        <div class="text-slate-400 text-sm">Early access requests</div>
+      </div>
+      <div>
+        <div class="text-4xl font-extrabold text-emerald-400 mb-1">99.9%</div>
+        <div class="text-slate-400 text-sm">Verification accuracy</div>
+      </div>
+      <div>
+        <div class="text-4xl font-extrabold text-emerald-400 mb-1">&lt; 60s</div>
+        <div class="text-slate-400 text-sm">Average verification time</div>
+      </div>
+      <div>
+        <div class="text-4xl font-extrabold text-emerald-400 mb-1">Always</div>
+        <div class="text-slate-400 text-sm">Consent-first</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how-it-works" class="py-24 px-4 sm:px-6 lg:px-8 bg-white">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-16">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm font-medium rounded-full mb-4">
+          Simple process
+        </div>
+        <h2 class="text-4xl font-extrabold text-slate-900 mb-4">How it works</h2>
+        <p class="text-lg text-slate-500 max-w-xl mx-auto">Three steps to verify any broker or agent. No paperwork, no friction.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 relative">
+        <!-- Connector line (desktop) -->
+        <div class="hidden md:block absolute top-10 left-1/4 right-1/4 h-0.5 bg-emerald-100" style="left:12%;right:12%;top:42px;"></div>
+
+        <!-- Step 1 -->
+        <div class="card-hover bg-white rounded-2xl p-8 border border-slate-100 shadow-md text-center">
+          <div class="w-16 h-16 bg-emerald-500 text-white rounded-2xl flex items-center justify-center text-2xl font-extrabold mx-auto mb-5 shadow-lg shadow-emerald-100">
+            1
+          </div>
+          <h3 class="text-xl font-bold text-slate-800 mb-3">Broker Enrolls</h3>
+          <p class="text-slate-500 leading-relaxed">
+            The broker consents to verification and submits their credentials. They control who sees their report — always.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="card-hover bg-emerald-500 rounded-2xl p-8 shadow-xl text-center text-white">
+          <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center text-2xl font-extrabold mx-auto mb-5">
+            2
+          </div>
+          <h3 class="text-xl font-bold mb-3">We Verify</h3>
+          <p class="text-emerald-100 leading-relaxed">
+            License check, identity match, background review, and digital trail — all automated and instant.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="card-hover bg-white rounded-2xl p-8 border border-slate-100 shadow-md text-center">
+          <div class="w-16 h-16 bg-emerald-500 text-white rounded-2xl flex items-center justify-center text-2xl font-extrabold mx-auto mb-5 shadow-lg shadow-emerald-100">
+            3
+          </div>
+          <h3 class="text-xl font-bold text-slate-800 mb-3">Client Confirms</h3>
+          <p class="text-slate-500 leading-relaxed">
+            You receive a verified badge and tamper-proof report. Proceed with confidence — or walk away.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOR CLIENTS / FOR BROKERS -->
+  <section id="for-brokers" class="py-24 px-4 sm:px-6 lg:px-8 bg-slate-50">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-extrabold text-slate-900 mb-4">Built for both sides</h2>
+        <p class="text-lg text-slate-500 max-w-xl mx-auto">Whether you're a client protecting a transaction or a broker building trust — BrokerGuard works for you.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- For Clients -->
+        <div class="card-hover bg-white rounded-2xl p-8 border border-slate-100 shadow-md">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center text-xl">🏠</div>
+            <h3 class="text-2xl font-bold text-slate-800">For Clients</h3>
+          </div>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+              <span class="flex-shrink-0 w-5 h-5 bg-emerald-100 rounded-full flex items-center justify-center mt-0.5">
+                <svg class="w-3 h-3 text-emerald-600" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                </svg>
+              </span>
+              <div>
+                <div class="font-semibold text-slate-800">Verify any broker in seconds</div>
+                <div class="text-sm text-slate-500 mt-0.5">Instant results, no waiting around</div>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="flex-shrink-0 w-5 h-5 bg-emerald-100 rounded-full flex items-center justify-center mt-0.5">
+                <svg class="w-3 h-3 text-emerald-600" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                </svg>
+              </span>
+              <div>
+                <div class="font-semibold text-slate-800">License status, identity match, risk flags</div>
+                <div class="text-sm text-slate-500 mt-0.5">Everything you need in one clear report</div>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="flex-shrink-0 w-5 h-5 bg-emerald-100 rounded-full flex items-center justify-center mt-0.5">
+                <svg class="w-3 h-3 text-emerald-600" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                </svg>
+              </span>
+              <div>
+                <div class="font-semibold text-slate-800">Screenshot-proof verification report</div>
+                <div class="text-sm text-slate-500 mt-0.5">Tamper-proof, shareable, timestamped</div>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="flex-shrink-0 w-5 h-5 bg-emerald-100 rounded-full flex items-center justify-center mt-0.5">
+                <svg class="w-3 h-3 text-emerald-600" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                </svg>
+              </span>
+              <div>
+                <div class="font-semibold text-slate-800">Peace of mind before signing anything</div>
+                <div class="text-sm text-slate-500 mt-0.5">Don't let trust be the last thing you verify</div>
+              </div>
+            </li>
+          </ul>
+          <div class="mt-8">
+            <a href="#waitlist" class="inline-flex items-center gap-2 text-emerald-600 font-semibold hover:text-emerald-700 transition-colors">
+              Start verifying for free →
+            </a>
+          </div>
+        </div>
+
+        <!-- For Brokers -->
+        <div class="card-hover bg-white rounded-2xl p-8 border border-emerald-200 shadow-md">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 bg-emerald-100 rounded-xl flex items-center justify-center text-xl">🤝</div>
+            <h3 class="text-2xl font-bold text-slate-800">For Brokers</h3>
+          </div>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+              <span class="flex-shrink-0 w-5 h-5 bg-emerald-100 rounded-full flex items-center justify-center mt-0.5">
+                <svg class="w-3 h-3 text-emerald-600" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                </svg>
+              </span>
+              <div>
+                <div class="font-semibold text-slate-800">Stand out with a verified badge</div>
+                <div class="text-sm text-slate-500 mt-0.5">Display your BrokerGuard badge on any platform</div>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="flex-shrink-0 w-5 h-5 bg-emerald-100 rounded-full flex items-center justify-center mt-0.5">
+                <svg class="w-3 h-3 text-emerald-600" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                </svg>
+              </span>
+              <div>
+                <div class="font-semibold text-slate-800">Build client trust instantly</div>
+                <div class="text-sm text-slate-500 mt-0.5">Verified brokers close deals faster</div>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="flex-shrink-0 w-5 h-5 bg-emerald-100 rounded-full flex items-center justify-center mt-0.5">
+                <svg class="w-3 h-3 text-emerald-600" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                </svg>
+              </span>
+              <div>
+                <div class="font-semibold text-slate-800">Consent-controlled — you decide</div>
+                <div class="text-sm text-slate-500 mt-0.5">You approve every verification request. Always.</div>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="flex-shrink-0 w-5 h-5 bg-emerald-100 rounded-full flex items-center justify-center mt-0.5">
+                <svg class="w-3 h-3 text-emerald-600" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                </svg>
+              </span>
+              <div>
+                <div class="font-semibold text-slate-800">One verification, unlimited shares</div>
+                <div class="text-sm text-slate-500 mt-0.5">Verify once, share your badge with every client</div>
+              </div>
+            </li>
+          </ul>
+          <div class="mt-8">
+            <a href="#waitlist" class="inline-flex items-center gap-2 text-emerald-600 font-semibold hover:text-emerald-700 transition-colors">
+              Get verified as a broker →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="py-24 px-4 sm:px-6 lg:px-8 bg-white">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-16">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm font-medium rounded-full mb-4">
+          Simple pricing
+        </div>
+        <h2 class="text-4xl font-extrabold text-slate-900 mb-4">Plans for every need</h2>
+        <p class="text-lg text-slate-500 max-w-xl mx-auto">Start free. Upgrade when you need more.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 items-stretch">
+
+        <!-- Free -->
+        <div class="card-hover bg-white rounded-2xl p-8 border border-slate-200 shadow-sm flex flex-col">
+          <div class="mb-6">
+            <h3 class="text-xl font-bold text-slate-800 mb-1">Free</h3>
+            <div class="flex items-end gap-1 mb-3">
+              <span class="text-4xl font-extrabold text-slate-900">$0</span>
+              <span class="text-slate-400 mb-1">/month</span>
+            </div>
+            <p class="text-sm text-slate-500">Perfect for trying out BrokerGuard on a few transactions.</p>
+          </div>
+          <ul class="space-y-3 flex-1 mb-8">
+            <li class="flex items-center gap-2.5 text-sm text-slate-600">
+              <svg class="w-4 h-4 text-emerald-500 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+              3 verifications / month
+            </li>
+            <li class="flex items-center gap-2.5 text-sm text-slate-600">
+              <svg class="w-4 h-4 text-emerald-500 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+              Basic verification report
+            </li>
+            <li class="flex items-center gap-2.5 text-sm text-slate-600">
+              <svg class="w-4 h-4 text-emerald-500 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+              Email support
+            </li>
+          </ul>
+          <a href="#waitlist" class="block text-center py-3 px-6 rounded-xl border border-slate-200 text-slate-700 font-semibold hover:border-emerald-300 hover:text-emerald-600 transition-colors">
+            Start Free
+          </a>
+        </div>
+
+        <!-- Starter (Popular) -->
+        <div class="card-hover bg-white rounded-2xl p-8 border-2 border-emerald-500 shadow-xl flex flex-col relative">
+          <!-- Popular badge -->
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2">
+            <span class="inline-flex items-center px-4 py-1 bg-emerald-500 text-white text-xs font-bold rounded-full shadow-lg">
+              ⭐ Most Popular
+            </span>
+          </div>
+
+          <div class="mb-6">
+            <h3 class="text-xl font-bold text-slate-800 mb-1">Starter</h3>
+            <div class="flex items-end gap-1 mb-3">
+              <span class="text-4xl font-extrabold text-slate-900">$9.99</span>
+              <span class="text-slate-400 mb-1">/month</span>
+            </div>
+            <p class="text-sm text-slate-500">For active buyers, sellers, and small agencies.</p>
+          </div>
+          <ul class="space-y-3 flex-1 mb-8">
+            <li class="flex items-center gap-2.5 text-sm text-slate-600">
+              <svg class="w-4 h-4 text-emerald-500 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+              25 verifications / month
+            </li>
+            <li class="flex items-center gap-2.5 text-sm text-slate-600">
+              <svg class="w-4 h-4 text-emerald-500 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+              Full verification report
+            </li>
+            <li class="flex items-center gap-2.5 text-sm text-slate-600">
+              <svg class="w-4 h-4 text-emerald-500 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+              Priority support
+            </li>
+            <li class="flex items-center gap-2.5 text-sm text-slate-600">
+              <svg class="w-4 h-4 text-emerald-500 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+              Verification badge for broker profile
+            </li>
+          </ul>
+          <a href="#waitlist" class="block text-center py-3 px-6 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold transition-colors shadow-md shadow-emerald-100">
+            Start Starter
+          </a>
+        </div>
+
+        <!-- Pro -->
+        <div class="card-hover bg-white rounded-2xl p-8 border border-slate-200 shadow-sm flex flex-col">
+          <div class="mb-6">
+            <h3 class="text-xl font-bold text-slate-800 mb-1">Pro</h3>
+            <div class="flex items-end gap-1 mb-3">
+              <span class="text-4xl font-extrabold text-slate-900">$29</span>
+              <span class="text-slate-400 mb-1">/month</span>
+            </div>
+            <p class="text-sm text-slate-500">For teams, agencies, and high-volume professionals.</p>
+          </div>
+          <ul class="space-y-3 flex-1 mb-8">
+            <li class="flex items-center gap-2.5 text-sm text-slate-600">
+              <svg class="w-4 h-4 text-emerald-500 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+              Unlimited verifications
+            </li>
+            <li class="flex items-center gap-2.5 text-sm text-slate-600">
+              <svg class="w-4 h-4 text-emerald-500 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+              Team access (5 seats)
+            </li>
+            <li class="flex items-center gap-2.5 text-sm text-slate-600">
+              <svg class="w-4 h-4 text-emerald-500 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+              API access
+            </li>
+            <li class="flex items-center gap-2.5 text-sm text-slate-600">
+              <svg class="w-4 h-4 text-emerald-500 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+              White-label reports
+            </li>
+            <li class="flex items-center gap-2.5 text-sm text-slate-600">
+              <svg class="w-4 h-4 text-emerald-500 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+              Dedicated support
+            </li>
+          </ul>
+          <a href="#waitlist" class="block text-center py-3 px-6 rounded-xl border border-slate-200 text-slate-700 font-semibold hover:border-emerald-300 hover:text-emerald-600 transition-colors">
+            Start Pro
+          </a>
+        </div>
+      </div>
+
+      <p class="text-center text-sm text-slate-400 mt-8">All plans include SSL, GDPR compliance, and 99.9% uptime SLA. No hidden fees.</p>
+    </div>
+  </section>
+
+  <!-- EARLY ACCESS / WAITLIST -->
+  <section id="waitlist" class="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-emerald-600 to-emerald-700">
+    <div class="max-w-2xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-white/20 border border-white/30 text-white text-sm font-medium rounded-full mb-6">
+        🚀 Limited Beta
+      </div>
+      <h2 class="text-4xl font-extrabold text-white mb-4">Join the Beta</h2>
+      <p class="text-xl text-emerald-100 mb-8 max-w-lg mx-auto">
+        We're onboarding our first 500 users. Get a lifetime discount for being an early member.
+      </p>
+
+      <!-- Waitlist form -->
+      <form id="waitlist-form" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto mb-6" onsubmit="handleWaitlist(event)">
+        <input
+          type="email"
+          id="waitlist-email"
+          placeholder="you@example.com"
+          required
+          class="flex-1 px-5 py-3.5 rounded-xl text-slate-800 placeholder-slate-400 text-sm font-medium bg-white border border-white/50 focus:outline-none focus:ring-2 focus:ring-white/60 shadow-sm"
+        />
+        <button type="submit" class="px-6 py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl transition-colors shadow-lg text-sm whitespace-nowrap">
+          Join Waitlist
+        </button>
+      </form>
+
+      <!-- Success message (hidden by default) -->
+      <div id="waitlist-success" class="hidden mb-6 p-4 bg-white/20 border border-white/30 rounded-xl text-white font-medium">
+        You're on the list! We'll reach out soon.
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-4 text-sm text-emerald-100 font-medium">
+        <span>🔒 No credit card required</span>
+        <span>·</span>
+        <span>Cancel anytime</span>
+        <span>·</span>
+        <span>GDPR compliant</span>
+      </div>
+
+      <!-- Spots counter -->
+      <div class="mt-8 inline-flex items-center gap-2 text-white/80 text-sm">
+        <div class="w-2 h-2 bg-emerald-300 rounded-full pulse-soft"></div>
+        <span><strong>347 spots</strong> remaining out of 500</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid md:grid-cols-4 gap-8 mb-10">
+        <!-- Brand -->
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-2 font-bold text-xl text-white mb-3">
+            <span class="text-2xl">🛡️</span>
+            <span>BrokerGuard</span>
+          </div>
+          <p class="text-slate-400 text-sm leading-relaxed max-w-xs">
+            Identity verification for real estate brokers and agents. Consent-first, privacy-respecting, built for trust.
+          </p>
+          <div class="mt-4 text-sm text-slate-500">
+            v0.7.0-dev · Beta / Early Access
+          </div>
+        </div>
+
+        <!-- Product -->
+        <div>
+          <h4 class="text-white font-semibold mb-4 text-sm">Product</h4>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li><a href="#how-it-works" class="hover:text-emerald-400 transition-colors">How it Works</a></li>
+            <li><a href="#pricing" class="hover:text-emerald-400 transition-colors">Pricing</a></li>
+            <li><a href="#for-brokers" class="hover:text-emerald-400 transition-colors">For Brokers</a></li>
+            <li><a href="#waitlist" class="hover:text-emerald-400 transition-colors">Early Access</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal / Contact -->
+        <div>
+          <h4 class="text-white font-semibold mb-4 text-sm">Company</h4>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li><a href="mailto:support@brokerguard.io" class="hover:text-emerald-400 transition-colors">support@brokerguard.io</a></li>
+            <li><a href="#" class="hover:text-emerald-400 transition-colors">Privacy Policy</a></li>
+            <li><a href="#" class="hover:text-emerald-400 transition-colors">Terms of Service</a></li>
+            <li><a href="#" class="hover:text-emerald-400 transition-colors">GDPR</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row items-center justify-between gap-3">
+        <p class="text-slate-500 text-sm">
+          &copy; 2026 BrokerGuard &middot; <a href="https://brokerguard.io" class="hover:text-emerald-400 transition-colors">brokerguard.io</a>
+        </p>
+        <div class="flex items-center gap-1 text-slate-600 text-xs">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
+          </svg>
+          Consent-first &middot; GDPR compliant &middot; Privacy by design
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', isOpen);
+      iconOpen.classList.toggle('hidden', !isOpen);
+      iconClose.classList.toggle('hidden', isOpen);
+    });
+
+    // Close mobile menu when a nav link is clicked
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // Waitlist form
+    function handleWaitlist(e) {
+      e.preventDefault();
+      const email = document.getElementById('waitlist-email').value;
+      if (!email) return;
+
+      // In production: POST to /api/waitlist
+      console.log('Waitlist signup:', email);
+
+      document.getElementById('waitlist-form').classList.add('hidden');
+      document.getElementById('waitlist-success').classList.remove('hidden');
+    }
+  </script>
+
+</body>
+</html>
